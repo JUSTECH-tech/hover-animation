@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background-color: #1e272e;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    img{
+        height: 350px;
+        width: 200px;
+    }
+
+    .container{
+        width: 200px; height: 350px;
+        position: relative; transform-style: preserve-3d;
+        transform: perspective(1000px);
+        animation: gallery 20s linear infinite;
+        cursor: pointer;
+    }
+
+    .container span{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transform: rotateY(calc(var(--i)*45deg)) translateZ(500px);
+        -webkit-box-reflect: below 2.5px linear-gradient(transparent, transparent, rgba(3,3,3,0.2));
+    }
+
+    .container span img{
+        position: absolute;
+        border-radius: 10px;
+        border: 6px ridge #ccc;
+    }
+
+    @keyframes gallery{
+        0%{
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        100%{transform: perspective(1000px) rotateY(360deg);
+        }
+    }
+</style>
+<body>
+    <div class="container">
+        <span style="--i:1"><img src="IMG_3213.JPG" alt=""></span>
+        <span style="--i:2"><img src="IMG_3232.JPG" alt=""></span>
+        <span style="--i:3"><img src="IMG_3244.JPG" alt=""></span>
+        <span style="--i:4"><img src="IMG_3254.JPG" alt=""></span>
+        <span style="--i:5"><img src="IMG_3438.JPG" alt=""></span>
+        <span style="--i:6"><img src="IMG_3440.JPG" alt=""></span>
+        <span style="--i:7"><img src="IMG_3478.JPG" alt=""></span>
+        <span style="--i:8"><img src="IMG_3479.JPG" alt=""></span>
+        <span style="--i:9"><img src="IMG_3480.JPG" alt=""></span>
+    </div>
+</body>
+</html>
